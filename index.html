@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Glover-Simmons, Stella - SDSMT Student">
+<title>Settle it! in Stella’s Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE everyday: a classroom lab demo for students and classmates
+   IDEA the 30-minute settling test on a lab bench, run with a 1 L settleometer
+   PICTURE a large graduated cylinder whose sludge blanket really settles as the test runs
+   COLOUR crisp white, navy ink, teal working colour, sludge brown, one red accent
+   TYPE Schibsted Grotesk + Inter
+   LAYOUT tabs on top; laptop: cylinder left, controls and readings right; phone: title, cylinder, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b1220,#eef3f7);--mute:light-dark(#4b5563,#a9b4c2);--line:light-dark(#d9dee5,#273246);--navy:light-dark(#1f3864,#9db8ea);--teal:light-dark(#0d6b75,#5cc2cc);--sludge:light-dark(#7a5230,#b98a5e);--water:light-dark(#e8f3f5,#15283a);--red:light-dark(#c00000,#ff6b6b);--panel:light-dark(#f6f8fa,#121b2c);--gold:light-dark(#b8860b,#f2c14e);--goldbg:light-dark(#fdf6e3,#2a2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px}
+.brand{font:800 22px/1 'Schibsted Grotesk',sans-serif;color:var(--navy);letter-spacing:-.02em}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{font:600 15px 'Schibsted Grotesk',sans-serif;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;border:1px solid var(--line)}
+nav a[aria-current=page]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,label.opt:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+main section{padding-block:clamp(24px,4vw,48px)}
+h1{font:800 clamp(32px,5vw,48px)/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 10px;color:var(--navy)}
+h2{font:700 24px/1.15 'Schibsted Grotesk',sans-serif;margin:28px 0 8px;color:var(--navy)}
+h3{font:700 18px/1.2 'Schibsted Grotesk',sans-serif;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.grid2{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.grid2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.cyl{max-width:360px;margin:0 auto;width:100%}
+.cyl svg{width:100%;height:auto;display:block}
+.terms{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin:0}
+.terms div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.terms dt{font:700 17px 'Schibsted Grotesk',sans-serif;color:var(--teal)}
+.terms dd{margin:4px 0 0;color:var(--ink)}
+.eq{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:17px;margin:12px 0;padding:16px;border-radius:12px;background:var(--panel)}
+.eq b{font:800 20px 'Schibsted Grotesk',sans-serif}
+.fr{display:inline-grid;text-align:center}
+.fr span:first-child{border-bottom:2px solid var(--ink);padding:0 8px 4px}
+.fr span:last-child{padding:4px 8px 0}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.guide div{padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:15px}
+.guide strong{display:block;font:700 18px 'Schibsted Grotesk',sans-serif}
+.note{font-size:14px;color:var(--mute)}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+label.opt{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-weight:600}
+label.opt input{accent-color:var(--teal);width:18px;height:18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input[type=number]{font:16px Inter,sans-serif;width:9em;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:700 16px 'Schibsted Grotesk',sans-serif;padding:12px 20px;border-radius:999px;border:0;background:var(--teal);color:#fff;cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+button:disabled{opacity:.5;cursor:default}
+.clock{font:800 40px/1 'Schibsted Grotesk',sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mute)}
+.result{margin-top:14px;padding:16px;border-radius:12px;border:2px solid var(--teal)}
+.big{font:800 clamp(30px,5vw,44px)/1 'Schibsted Grotesk',sans-serif}
+.good{color:var(--teal)}.mid{color:var(--sludge)}.bad{color:var(--red)}
+.bottles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bottle{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.bottle canvas{width:100%;height:260px;display:block;border-radius:10px}
+.steps{display:grid;gap:14px 28px;grid-template-columns:minmax(0,1fr);margin-top:8px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps div{border-left:4px solid var(--teal);padding:4px 0 4px 14px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:600;margin-bottom:8px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--panel)}
+.q input{accent-color:var(--teal);width:18px;height:18px;margin-top:3px;flex:none}
+.q.right{border-color:var(--teal)}.q.wrong{border-color:var(--red)}
+.q .why{font-size:15px;margin:6px 0 0;color:var(--mute)}
+.medal{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding:20px;border-radius:16px;border:2px solid var(--line);margin-top:8px}
+.medal svg{width:110px;height:130px;flex:none}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.levels span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.qhead{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr);align-items:center;padding:24px;border-radius:18px;background:var(--navy);color:var(--bg);margin-bottom:24px}
+@media(min-width:860px){.qhead{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.qhead .qt{color:var(--bg);font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.qhead .lead{color:var(--bg);opacity:.85;margin:0}
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rank{display:grid;justify-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--bg);color:var(--ink);text-align:center}
+.rank svg{width:52px;height:52px}
+.rank b{font:800 17px 'Schibsted Grotesk',sans-serif;margin-top:4px}
+.rank span{font-size:14px;color:var(--mute)}
+.q{position:relative;padding-left:58px!important}
+.q p:first-child{font:700 17px/1.35 'Schibsted Grotesk',sans-serif}
+.q::before{content:counter(qn);counter-increment:qn;position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px 'Schibsted Grotesk',sans-serif;text-align:center}
+#quiz{counter-reset:qn}
+header{border-bottom:3px solid var(--gold)!important}
+nav a[aria-current=page]{color:#f5c542!important}
+h2{padding-bottom:6px;border-bottom:2px solid var(--gold);display:inline-block}
+.clock{color:var(--gold)!important}
+.qhead{border-bottom:5px solid #f5c542}
+.qhead .qt{color:#ffffff}
+.terms div{border-top:3px solid var(--gold)!important}
+.eq{background:var(--goldbg)!important;border:1px solid var(--gold)}
+.steps div{border-left-color:var(--gold)!important}
+.medal{border-color:var(--gold)!important;background:var(--goldbg)}
+.rank{border:3px solid transparent}
+.rank:nth-child(1){background:#eef1ff;border-color:#7d6bc2}.rank:nth-child(1) b{color:#5a4ca8}
+.rank:nth-child(2){background:#fff5d6;border-color:#d4a017}.rank:nth-child(2) b{color:#8a6200}
+.rank:nth-child(3){background:#f1f3f5;border-color:#9aa3ad}.rank:nth-child(3) b{color:#4b535c}
+.rank span{color:#4b5563!important}
+footer{border-top:3px solid var(--gold);padding-block:18px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">Settle it! <span style="font-weight:600;color:var(--gold)">in Stella’s Lab</span></div>
+  <nav aria-label="Sections">
+    <a href="#learn" data-v="learn">1. Learn</a><a href="#test" data-v="test">2. Test</a><a href="#shake" data-v="shake">3. Shake it</a><a href="#quiz" data-v="quiz">4. Quiz</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section id="v-learn">
+  <div class="grid2">
+    <div class="cyl" id="learnCyl"></div>
+    <div>
+      <h1>How well does sludge settle?</h1>
+      <p class="lead">At Rapid City's water reclamation plant, bacteria eat the waste in wastewater and clump together. Those clumps must sink so clean water can flow back to Rapid Creek. Engineers check this with one simple test.</p>
+      <dl class="terms">
+        <div><dt>Activated sludge</dt><dd>Water full of helpful bacteria that eat the waste.</dd></div>
+        <div><dt>Floc</dt><dd>A clump of bacteria and dirt stuck together. Big, heavy flocs sink fast.</dd></div>
+        <div><dt>Settling</dt><dd>Solids sinking to the bottom while clear water stays on top.</dd></div>
+        <div><dt>MLSS</dt><dd>Mixed liquor suspended solids: how much sludge is in the water, in mg/L.</dd></div>
+        <div><dt>SVI</dt><dd>Sludge volume index: the space 1 gram of sludge takes up after 30 minutes of settling, in mL/g. Lower means it packs down well.</dd></div>
+        <div><dt>Bulking</dt><dd>Fluffy sludge that will not settle, often caused by stringy bacteria.</dd></div>
+      </dl>
+    </div>
+  </div>
+  <h2>The instrument: a settleometer</h2>
+  <p>The test uses a <b>1 L graduated cylinder</b> or a wider <b>2 L settleometer</b> with marks every 10 mL, plus a timer. Fill it with mixed sludge from the aeration tank, start the clock, and read the height of the sludge blanket after <b>30 minutes</b>. That reading is the settled volume, in mL per liter.</p>
+  <div class="eq" role="math" aria-label="SVI equals settled volume after 30 minutes in mL per L times 1,000 mg per g, divided by MLSS in mg per L">
+    <b>SVI (mL/g) =</b>
+    <span class="fr"><span>settled volume after 30 min (mL/L) × 1,000 (mg/g)</span><span>MLSS (mg/L)</span></span>
+  </div>
+  <p class="note">Davis (2010), Eq. 23-58.</p>
+  <div class="guide">
+    <div><strong class="good">Under 150</strong>Settles well</div>
+    <div><strong class="mid">150 to 200</strong>Settling slowly</div>
+    <div><strong class="bad">Over 200</strong>Likely bulking</div>
+  </div>
+  <p class="note">Rough guide for teaching; plants set their own targets.</p>
+  <p><button onclick="location.hash='test'">Run the test →</button></p>
+</section>
+
+<section id="v-test" hidden>
+  <h1>Run a 30-minute settling test</h1>
+  <p class="lead">Pick a sludge, then watch it settle. Thirty minutes runs in 30 seconds.</p>
+  <div class="grid2">
+    <div class="cyl" id="testCyl"></div>
+    <div class="panel">
+      <h3>1. Choose your sludge</h3>
+      <div class="opts" id="types"></div>
+      <div class="row">
+        <label for="mlss">MLSS (mg/L)<input id="mlss" type="number" min="500" max="10000" step="100" value="3000"></label>
+        <button id="go">Start test</button><button class="ghost" id="reset">Reset</button>
+      </div>
+      <p style="margin:14px 0 4px">Time</p>
+      <div class="clock" id="clock">0:00 min</div>
+      <h3 style="margin-top:14px">2. Readings</h3>
+      <div class="scroll"><table><thead><tr><th>Time (min)</th><th>Settled volume (mL/L)</th></tr></thead><tbody id="reads"></tbody></table></div>
+      <div class="result" id="res" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-shake" hidden>
+  <h1>Shake it: why some water clears faster</h1>
+  <p class="lead">At the booth, two sealed bottles hold the same muddy water. One has a pinch of alum. Shake both, set them down, and race them.</p>
+  <div class="bottles">
+    <div class="bottle"><h3>Plain muddy water</h3><canvas id="b1" aria-label="Particles settling slowly in plain water"></canvas><p class="note" id="t1">Fine particles drift down slowly.</p></div>
+    <div class="bottle"><h3>With alum</h3><canvas id="b2" aria-label="Particles clumping and settling fast with alum"></canvas><p class="note" id="t2">Particles clump into floc and drop.</p></div>
+  </div>
+  <p style="margin-top:14px"><button id="shakeBtn">Shake both bottles</button></p>
+  <h2>The theory</h2>
+  <div class="steps">
+    <div><h3>Tiny particles push apart</h3><p>Clay and dirt particles carry small negative charges, so they repel each other and stay floating.</p></div>
+    <div><h3>Alum makes them stick</h3><p>Alum adds positive aluminum that cancels those charges. Particles bump, stick and grow into floc. This is coagulation and flocculation.</p></div>
+    <div><h3>Bigger sinks much faster</h3><p>Settling speed grows with particle size squared (Stokes' law). Double the size and it falls about 4 times faster.</p></div>
+    <div><h3>Swing it: more gravity</h3><p>Swinging the bottle in a circle adds force, about 4 times gravity, so solids settle faster. Plants use spinning centrifuges to squeeze water out of sludge.</p></div>
+  </div>
+  <p><button onclick="location.hash='quiz'">Take the quiz →</button></p>
+</section>
+
+<section id="v-quiz" hidden>
+  <div class="qhead"><div>
+  <h1 class="qt">What level of environmental engineer are you?</h1>
+  <p class="lead">Answer ten questions on settling, SVI and the shake demo to earn your engineering level.</p></div>
+  <div class="ranks" aria-label="Engineering levels">
+    <div class="rank"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="plat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c7ea"/><stop offset=".5" stop-color="#7d6bc2"/><stop offset="1" stop-color="#4a6fb0"/></linearGradient></defs><circle cx="30" cy="30" r="27" fill="url(#plat)"/><circle cx="30" cy="30" r="21" fill="#eef1ff"/><path d="M30 17l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L30 37.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z" fill="#5a4ca8"/></svg><b>Platinum</b><span>10 of 10</span></div>
+    <div class="rank"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#b8860b"/><circle cx="30" cy="30" r="21" fill="#f5c542"/><path d="M30 17l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L30 37.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z" fill="#b8860b"/></svg><b>Gold</b><span>8 or 9</span></div>
+    <div class="rank"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#8a939c"/><circle cx="30" cy="30" r="21" fill="#e4e7eb"/><path d="M30 17l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L30 37.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z" fill="#6b737d"/></svg><b>Silver</b><span>6 or 7</span></div>
+  </div></div>
+  <form id="quiz"></form>
+  <p class="row"><button form="quiz" type="submit">Check my answers</button><button class="ghost" type="button" id="again">Try again</button></p>
+  <div id="medal"></div>
+</section>
+</main>
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* ---------- routing ---------- */
+const views=['learn','test','shake','quiz'];
+function show(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'learn';
+  views.forEach(n=>{document.getElementById('v-'+n).hidden=n!==v});
+  document.querySelectorAll('nav a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='shake')shake(); window.scrollTo(0,0);}
+addEventListener('hashchange',show);
+
+/* ---------- cylinder drawing ---------- */
+function cylinder(level,cloud,label){ // level: settled mL (0-1000), cloud: 0-1 haze in clear zone
+  const top=40,bot=520,x=110,w=120,y=v=>bot-(v/1000)*(bot-top);
+  let ticks='';for(let v=0;v<=1000;v+=100){const yy=y(v);ticks+=`<line x1="${x+w-26}" x2="${x+w}" y1="${yy}" y2="${yy}" stroke="currentColor" stroke-width="2"/><text x="${x+w+10}" y="${yy+5}" font-size="16" fill="currentColor">${v}</text>`;
+    if(v<1000){for(let k=1;k<5;k++){const m=y(v+k*20);ticks+=`<line x1="${x+w-12}" x2="${x+w}" y1="${m}" y2="${m}" stroke="currentColor" stroke-width="1"/>`}}}
+  const L=Math.max(0,Math.min(1000,level)),yl=y(L);
+  return `<svg viewBox="0 0 360 580" role="img" aria-label="${label}" style="color:var(--ink)">
+  <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".2" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <pattern id="flk" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#5a3a1f" opacity=".55"/><circle cx="11" cy="9" r="1.8" fill="#5a3a1f" opacity=".45"/></pattern></defs>
+  <rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="var(--water)"/>
+  <rect x="${x}" y="${top}" width="${w}" height="${yl-top}" fill="var(--sludge)" opacity="${(cloud*0.45).toFixed(2)}"/>
+  <rect x="${x}" y="${yl}" width="${w}" height="${bot-yl}" fill="var(--sludge)"/>
+  <rect x="${x}" y="${yl}" width="${w}" height="${bot-yl}" fill="url(#flk)"/>
+  <rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="url(#gl)"/>
+  <path d="M${x-8} ${top-14}h${w+16}M${x} ${top-14}V${bot}q0 14 14 14h${w-28}q14 0 14-14V${top-14}" fill="none" stroke="var(--navy)" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="${x-34}" y="${bot+14}" width="${w+68}" height="12" rx="4" fill="var(--navy)"/>
+  ${ticks}
+  <line x1="${x-34}" x2="${x}" y1="${yl}" y2="${yl}" stroke="var(--red)" stroke-width="3"/>
+  <text x="${x-38}" y="${yl-8}" font-size="17" font-weight="700" text-anchor="end" fill="var(--red)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${Math.round(L)} mL</text>
+  <text x="${x-38}" y="${yl+16}" font-size="14" text-anchor="end" fill="currentColor">sludge</text>
+  <text x="${x-38}" y="${yl+32}" font-size="14" text-anchor="end" fill="currentColor">blanket</text>
+  <text x="${x+w/2}" y="${(top+yl)/2+5}" font-size="15" text-anchor="middle" fill="var(--navy)" style="paint-order:stroke;stroke:var(--water);stroke-width:4px">${yl-top>50?'clear water':''}</text>
+  <text x="${x+w+10}" y="${top-20}" font-size="14" fill="currentColor">mL/L</text>
+  </svg>`;}
+$('#learnCyl').innerHTML=cylinder(300,0.05,'Graduated cylinder after 30 minutes: sludge blanket at 300 mL, clear water above');
+
+/* ---------- settling test ---------- */
+const TYPES=[{k:'good',n:'Healthy floc',f:300,r:.16},{k:'bulk',n:'Bulking (fluffy)',f:780,r:.06},{k:'alum',n:'With alum',f:220,r:.28}];
+$('#types').innerHTML=TYPES.map((t,i)=>`<label class="opt"><input type="radio" name="t" value="${i}" ${i?'':'checked'}>${t.n}</label>`).join('');
+const vol=(t,m)=>t.f+(1000-t.f)*Math.exp(-t.r*m);
+const marks=[0,5,10,15,20,25,30];let timer=null,tm=0;
+const cur=()=>TYPES[+document.querySelector('input[name=t]:checked').value];
+function draw(){const t=cur();const v=tm===0?1000:vol(t,tm);
+  $('#testCyl').innerHTML=cylinder(v,Math.max(0,1-tm/12),`Cylinder at ${tm.toFixed(0)} minutes`);
+  $('#clock').textContent=`${Math.floor(tm)}:${String(Math.round((tm%1)*60)).padStart(2,'0')} min`;
+  $('#reads').innerHTML=marks.filter(m=>m<=tm+1e-6).map(m=>`<tr><td>${m}</td><td>${Math.round(m?vol(t,m):1000)}</td></tr>`).join('')||'<tr><td colspan="2" class="note">Press Start test to fill the table.</td></tr>';}
+function finish(){const t=cur(),sv=Math.round(vol(t,30)),ml=+$('#mlss').value;const r=$('#res');r.hidden=false;
+  if(!(ml>0)){r.innerHTML='<p>Enter an MLSS above zero.</p>';return}
+  const svi=sv*1000/ml,c=svi<=150?'good':svi<=200?'mid':'bad',msg=svi<=150?'Settles well. Clear water on top.':svi<=200?'Settling slowly. Keep an eye on it.':'Likely bulking. Too fluffy to settle.';
+  r.innerHTML=`<p style="margin:0 0 6px">SVI = ${sv} × 1,000 ÷ ${ml.toLocaleString()}</p><div class="big ${c}">${Math.round(svi)} mL/g</div><p class="${c}" style="margin:6px 0 0;font-weight:700">${msg}</p>`;}
+function stop(){clearInterval(timer);timer=null;$('#go').disabled=false}
+$('#go').onclick=()=>{if(timer)return;tm=0;$('#res').hidden=true;$('#go').disabled=true;const t0=performance.now();
+  timer=setInterval(()=>{tm=Math.min(30,(performance.now()-t0)/1000);draw();if(tm>=30){stop();finish()}},100);};
+$('#reset').onclick=()=>{stop();tm=0;$('#res').hidden=true;draw()};
+$('#types').onchange=()=>{stop();tm=0;$('#res').hidden=true;draw()};
+$('#mlss').oninput=()=>{if(tm>=30)finish()};
+draw();
+
+/* ---------- shake it ---------- */
+let anim=null;
+function shake(){cancelAnimationFrame(anim);const cs=[$('#b1'),$('#b2')];
+  const set=cs.map(c=>{const r=c.getBoundingClientRect();c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;return c});
+  const col=getComputedStyle(document.body);const sl=getComputedStyle($('#v-shake')).getPropertyValue('--sludge')||'#7a5230';
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const P=set.map((c,i)=>Array.from({length:i?70:260},()=>({x:rnd(),y:rnd(),r:i?2.2+rnd()*3.5:1.2+rnd()*1.2})));
+  const t0=performance.now();
+  const frame=now=>{const t=(now-t0)/1000;
+    set.forEach((c,i)=>{const g=c.getContext('2d'),W=c.width,H=c.height,d=devicePixelRatio;
+      g.clearRect(0,0,W,H);g.fillStyle=getComputedStyle(c).getPropertyValue('--water')||'#e8f3f5';g.fillStyle=matchMedia('(prefers-color-scheme: dark)').matches&&!document.documentElement.dataset.theme?'#15283a':'#e8f3f5';
+      if(document.documentElement.dataset.theme==='dark')g.fillStyle='#15283a';
+      g.fillRect(0,0,W,H);
+      const speed=i?0.32:0.035,haze=Math.max(0,1-t*speed*1.6);
+      g.fillStyle=`rgba(122,82,48,${(i?0.35:0.5)*haze})`;g.fillRect(0,0,W,H);
+      P[i].forEach(p=>{const fall=Math.min(1,p.y*0.25+t*speed*(i?p.r/3:1));const yy=Math.min(H-p.r*d-2,(p.y*(1-fall)+fall)*H);
+        const jig=t<1.2?Math.sin(t*30+p.x*20)*(1.2-t)*6*d:0;g.fillStyle='rgba(90,58,31,.85)';g.beginPath();g.arc(p.x*W+jig,yy,p.r*d,0,7);g.fill()});
+    });
+    $('#t1').textContent=t<8?'Fine particles drift down slowly.':'Still cloudy: tiny particles fall very slowly.';
+    $('#t2').textContent=t<2?'Particles clump into floc…':'Floc has dropped. The water is clearing.';
+    if(t<14)anim=requestAnimationFrame(frame);};
+  anim=requestAnimationFrame(frame);}
+$('#shakeBtn').onclick=shake;
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['What does SVI tell an engineer?',['How well sludge settles and packs down','How much oxygen the plant uses','How warm the wastewater is'],0,'SVI is the volume 1 gram of sludge takes up after 30 minutes of settling.'],
+ ['How long does the standard settling test run?',['5 minutes','30 minutes','24 hours'],1,'The settled volume is read after 30 minutes.'],
+ ['Which instrument is used for the settling test?',['A pH meter','A 1 L graduated cylinder or settleometer','A thermometer'],1,'A marked cylinder shows the sludge blanket height in mL.'],
+ ['Sludge settles to 300 mL/L and MLSS is 3,000 mg/L. What is the SVI?',['10 mL/g','100 mL/g','1,000 mL/g'],1,'300 × 1,000 ÷ 3,000 = 100 mL/g.'],
+ ['A sample has an SVI of 250 mL/g. What does that suggest?',['It settles very well','It may be bulking','It has no bacteria'],1,'Values above about 200 mL/g point to fluffy, bulking sludge.'],
+ ['What is a floc?',['A clump of bacteria and particles stuck together','A type of pipe','A water pump'],0,'Flocs are heavy clumps, so they sink.'],
+ ['Why does the alum bottle clear faster?',['Alum makes the water warmer','Alum cancels charges so particles stick into bigger floc','Alum dissolves the dirt'],1,'This is coagulation and flocculation.'],
+ ['If a particle doubles in size, it settles about…',['2 times faster','4 times faster','The same speed'],1,'Settling speed grows with size squared (Stokes\' law).'],
+ ['Where does settling happen at the treatment plant?',['In the secondary clarifier','In the sewer pipe','In Rapid Creek'],0,'The clarifier is a big, calm settling tank.'],
+ ['What happens to most of the settled sludge?',['It is returned to the aeration tank to keep the bacteria working','It is poured into the creek','It is burned on site'],0,'Return activated sludge (RAS) keeps the bacteria in the plant; a small part is wasted.']];
+function buildQuiz(){$('#quiz').innerHTML=Q.map((q,i)=>`<fieldset class="q" id="q${i}" style="margin:0 0 12px"><p>${q[0]}</p>${q[1].map((o,j)=>`<label><input type="radio" name="a${i}" value="${j}">${o}</label>`).join('')}<p class="why" hidden></p></fieldset>`).join('');$('#medal').innerHTML=''}
+const MED={Platinum:['#eef1ff','#5a4ca8'],Gold:['#f5c542','#b8860b'],Silver:['#d7dbe0','#8a939c']};
+$('#quiz').onsubmit=e=>{e.preventDefault();let score=0,miss=0;
+  Q.forEach((q,i)=>{const f=$('#q'+i),a=document.querySelector(`input[name=a${i}]:checked`),ok=a&&+a.value===q[2];if(!a)miss++;if(ok)score++;
+    f.classList.toggle('right',!!ok);f.classList.toggle('wrong',!ok);const w=f.querySelector('.why');w.hidden=false;w.textContent=(ok?'Correct. ':'Answer: '+q[1][q[2]]+'. ')+q[3]});
+  const lvl=score===10?'Platinum':score>=8?'Gold':score>=6?'Silver':null;
+  $('#medal').innerHTML=lvl?`<div class="medal"><svg viewBox="0 0 110 130" aria-hidden="true"><path d="M30 0h20l12 40H42zM60 0h20L68 40H48z" fill="var(--navy)"/><circle cx="55" cy="82" r="42" fill="${MED[lvl][1]}"/><circle cx="55" cy="82" r="34" fill="${MED[lvl][0]}"/><text x="55" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="${MED[lvl][1]}">${score}</text></svg><div><p style="margin:0 0 4px">You are a</p><div class="big">${lvl} Level</div><p style="margin:4px 0 0;font:700 20px 'Schibsted Grotesk',sans-serif">Environmental Engineer</p><p style="margin:6px 0 0">You scored ${score} of 10.${lvl!=='Platinum'?' Try again to reach '+(lvl==='Gold'?'Platinum':'Gold')+' Level!':' A perfect score!'}</p></div></div>`
+   :`<div class="medal"><div><div class="big">${score} of 10</div><p style="margin:6px 0 0">${miss?'Answer every question, then check again. ':''}Score 6 or more to become a Silver Level Environmental Engineer. Read the answers above and try again.</p></div></div>`;
+  $('#medal').scrollIntoView({behavior:'smooth',block:'center'});};
+$('#again').onclick=()=>{buildQuiz();window.scrollTo(0,0)};
+buildQuiz();
+show();
+}
+</script>
+</body>
+</html>
